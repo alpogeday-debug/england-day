@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>England Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c8102e;
+    --navy: #0b1f4b;
+    --cream: #fbf8f2;
+    --ink: #1b1b1f;
+    --muted: #55586a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  main {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+  }
+  section {
+    height: 100vh;
+    height: 100dvh;
+    scroll-snap-align: start;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  section:nth-child(even) { grid-template-columns: 1fr 1.15fr; }
+  section:nth-child(even) .photo { order: 2; }
+  .photo {
+    background-size: cover;
+    background-position: center;
+    min-height: 0;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vw 5vw;
+    gap: 1.1rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  section.show .text { opacity: 1; transform: none; }
+  .num {
+    font-family: "Fredoka", sans-serif;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: .15em;
+    font-size: .95rem;
+  }
+  h1, h2 {
+    font-family: "Fredoka", sans-serif;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+  h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); }
+  .bar { width: 70px; height: 7px; background: var(--red); border-radius: 4px; }
+  ul { list-style: none; display: grid; gap: .7rem; }
+  li {
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    line-height: 1.45;
+    padding-left: 1.6rem;
+    position: relative;
+  }
+  li::before {
+    content: "";
+    position: absolute; left: 0; top: .55em;
+    width: .65rem; height: .65rem;
+    background: var(--red);
+    border-radius: 2px;
+  }
+  .lead { font-size: clamp(1.15rem, 1.9vw, 1.5rem); color: var(--muted); line-height: 1.5; }
+  .credit {
+    position: absolute; bottom: 8px; left: 10px;
+    font-size: .7rem; color: #fff; opacity: .75;
+    text-shadow: 0 1px 3px #000;
+  }
+  section:nth-child(even) .credit { left: auto; right: 10px; }
+
+  /* dots */
+  nav {
+    position: fixed; right: 18px; top: 50%;
+    transform: translateY(-50%);
+    display: grid; gap: 12px; z-index: 5;
+  }
+  nav a {
+    width: 13px; height: 13px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--navy);
+    transition: background .3s, transform .3s;
+  }
+  nav a.on { background: var(--red); border-color: var(--red); transform: scale(1.3); }
+
+  .hint {
+    position: absolute; bottom: 22px; left: 50%;
+    transform: translateX(-50%);
+    font-family: "Fredoka", sans-serif;
+    color: var(--navy); font-size: 1rem;
+    animation: bob 1.6s ease-in-out infinite;
+    background: rgba(255,255,255,.85);
+    padding: 6px 16px; border-radius: 20px;
+  }
+  @keyframes bob { 50% { transform: translate(-50%, 8px); } }
+
+  @media (max-width: 760px) {
+    section, section:nth-child(even) {
+      grid-template-columns: 1fr;
+      grid-template-rows: 42% 58%;
+    }
+    section:nth-child(even) .photo { order: 0; }
+    .text { padding: 22px 20px; gap: .7rem; justify-content: flex-start; }
+    nav { right: 8px; }
+    nav a { width: 10px; height: 10px; }
+    .credit, section:nth-child(even) .credit { left: 8px; right: auto; top: calc(42% - 22px); bottom: auto; }
+  }
+</style>
+</head>
+<body>
+<nav id="dots"></nav>
+<main id="slides">
+
+  <section id="s1">
+    <div class="photo" style="background-image:url(img/1-flag.png)"></div>
+    <div class="text">
+      <div class="num">01 / 07</div>
+      <h1>Welcome to England!</h1>
+      <div class="bar"></div>
+      <p class="lead">England is a country in the United Kingdom. Let's learn about it together!</p>
+      <ul>
+        <li>The capital city is <b>London</b>.</li>
+        <li>About 57 million people live there.</li>
+        <li>The flag is the <b>St George's Cross</b>: a red cross on white.</li>
+      </ul>
+    </div>
+    <div class="hint">Scroll down ↓</div>
+  </section>
+
+  <section id="s2">
+    <div class="photo" style="background-image:url(img/2-bigben.jpg)"></div>
+    <div class="text">
+      <div class="num">02 / 07</div>
+      <h2>London &amp; Big Ben</h2>
+      <div class="bar"></div>
+      <ul>
+        <li>London is the biggest city in England.</li>
+        <li><b>Big Ben</b> is the name of the giant bell in the clock tower.</li>
+        <li>The tower is 96 metres tall.</li>
+        <li>London has red buses and black taxis.</li>
+      </ul>
+    </div>
+    <div class="credit">Photo: Wikimedia Commons</div>
+  </section>
+
+  <section id="s3">
+    <div class="photo" style="background-image:url(img/3-palace.jpg)"></div>
+    <div class="text">
+      <div class="num">03 / 07</div>
+      <h2>The King's Home</h2>
+      <div class="bar"></div>
+      <ul>
+        <li>The King of the UK is <b>King Charles III</b>.</li>
+        <li>He works at <b>Buckingham Palace</b> in London.</li>
+        <li>The palace has 775 rooms!</li>
+        <li>Guards in red coats and tall black hats stand outside.</li>
+      </ul>
+    </div>
+    <div class="credit">Photo: Wikimedia Commons</div>
+  </section>
+
+  <section id="s4">
+    <div class="photo" style="background-image:url(img/4-stonehenge.jpg)"></div>
+    <div class="text">
+      <div class="num">04 / 07</div>
+      <h2>Stonehenge</h2>
+      <div class="bar"></div>
+      <ul>
+        <li>Stonehenge is a circle of huge stones.</li>
+        <li>People built it about <b>5,000 years ago</b>.</li>
+        <li>Some stones are as heavy as 4 elephants.</li>
+        <li>Nobody knows exactly why it was built. It's a mystery!</li>
+      </ul>
+    </div>
+    <div class="credit">Photo: Wikimedia Commons</div>
+  </section>
+
+  <section id="s5">
+    <div class="photo" style="background-image:url(img/5-fishchips.jpg)"></div>
+    <div class="text">
+      <div class="num">05 / 07</div>
+      <h2>English Food</h2>
+      <div class="bar"></div>
+      <ul>
+        <li><b>Fish and chips</b> is a very famous English meal.</li>
+        <li>English people love to drink <b>tea</b> with milk.</li>
+        <li>A "full English breakfast" has eggs, beans, sausages and toast.</li>
+      </ul>
+    </div>
+    <div class="credit">Photo: Wikimedia Commons</div>
+  </section>
+
+  <section id="s6">
+    <div class="photo" style="background-image:url(img/6-wembley.jpg)"></div>
+    <div class="text">
+      <div class="num">06 / 07</div>
+      <h2>Football</h2>
+      <div class="bar"></div>
+      <ul>
+        <li>Modern football rules were made in England in <b>1863</b>.</li>
+        <li><b>Wembley Stadium</b> in London holds 90,000 people.</li>
+        <li>England won the World Cup in <b>1966</b>.</li>
+      </ul>
+    </div>
+    <div class="credit">Photo: Wikimedia Commons</div>
+  </section>
+
+  <section id="s7">
+    <div class="photo" style="background-image:url(img/7-lakes.jpg)"></div>
+    <div class="text">
+      <div class="num">07 / 07</div>
+      <h2>Nature &amp; Weather</h2>
+      <div class="bar"></div>
+      <ul>
+        <li>England has green hills, lakes and beaches.</li>
+        <li>The <b>Lake District</b> is a beautiful place with many lakes.</li>
+        <li>It rains a lot, so people often carry an umbrella! ☂️</li>
+      </ul>
+      <p class="lead" style="margin-top:.6rem"><b style="color:var(--red)">Thank you for watching!</b></p>
+    </div>
+    <div class="credit">Photo: Wikimedia Commons</div>
+  </section>
+
+</main>
+<script>
+  const main = document.getElementById('slides');
+  const secs = [...document.querySelectorAll('section')];
+  const nav = document.getElementById('dots');
+  secs.forEach(s => {
+    const a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.setAttribute('aria-label', 'Go to page ' + s.id.slice(1));
+    nav.appendChild(a);
+  });
+  const dots = [...nav.children];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        const i = secs.indexOf(e.target);
+        dots.forEach((d, j) => d.classList.toggle('on', i === j));
+      }
+    });
+  }, { root: main, threshold: 0.55 });
+  secs.forEach(s => io.observe(s));
+
+  // arrow keys / space / page keys move one page
+  document.addEventListener('keydown', e => {
+    const i = Math.round(main.scrollTop / main.clientHeight);
+    let n = null;
+    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) n = i + 1;
+    if (['ArrowUp', 'PageUp'].includes(e.key)) n = i - 1;
+    if (n !== null && secs[n]) { e.preventDefault(); secs[n].scrollIntoView(); }
+  });
+</script>
+</body>
+</html>
