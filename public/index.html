@@ -93,6 +93,22 @@
   }
   section:nth-child(even) .credit { left: auto; right: 10px; }
 
+  .flagpanel {
+    background: var(--navy);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.2rem; padding: 4vw;
+  }
+  .flagrow { display: flex; align-items: center; gap: .8rem; }
+  .flag { display: grid; gap: .4rem; justify-items: center; }
+  .flag svg { width: clamp(64px, 9vw, 140px); height: auto; border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+  .flag.big svg { width: clamp(150px, 26vw, 380px); }
+  .flag figcaption { font-family: "Fredoka", sans-serif; font-size: clamp(.8rem, 1.2vw, 1.1rem); color: #fff; }
+  .flag.big figcaption { font-size: clamp(1rem, 1.8vw, 1.5rem); }
+  .op { font-family: "Fredoka", sans-serif; font-size: clamp(1.4rem, 2.6vw, 2.4rem); color: #fff; font-weight: 700; padding-bottom: 1.4rem; }
+  .op.eq { padding: 0; line-height: 1; }
+  .flagpanel .flag.big svg { animation: pop .6s .5s ease both; }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+
   /* dots */
   nav {
     position: fixed; right: 18px; top: 50%;
@@ -123,6 +139,9 @@
       grid-template-rows: 42% 58%;
     }
     section:nth-child(even) .photo { order: 0; }
+    .flagpanel { gap: .4rem; padding: 12px; }
+    .flagpanel .op { padding-bottom: 1rem; }
+    .flagpanel .op.eq { padding: 0; }
     .text { padding: 22px 20px; gap: .7rem; justify-content: flex-start; }
     nav { right: 8px; }
     nav a { width: 10px; height: 10px; }
@@ -135,16 +154,25 @@
 <main id="slides">
 
   <section id="s1">
-    <div class="photo" style="background-image:url(img/1-flag.png)"></div>
+    <div class="photo flagpanel">
+      <div class="flagrow">
+        <figure class="flag"><svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#fff"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><figcaption>England</figcaption></figure><span class="op">+</span>
+        <figure class="flag"><svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#0065BD"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/></svg><figcaption>Scotland</figcaption></figure><span class="op">+</span>
+        <figure class="flag"><svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#fff"/><path d="M0,0L60,30M60,0L0,30" stroke="#C8102E" stroke-width="4"/></svg><figcaption>Ireland</figcaption></figure>
+      </div>
+      <span class="op eq">=</span>
+      <figure class="flag big"><svg viewBox="0 0 60 30"><clipPath id="uj"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uj)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><figcaption>Union Jack (1801)</figcaption></figure>
+    </div>
     <div class="text">
-      <div class="num">01 / 07</div>
+      <div class="num">01 / 08</div>
       <h1>Welcome to England!</h1>
       <div class="bar"></div>
       <p class="lead">England is a country in the United Kingdom. Let's learn about it together!</p>
       <ul>
         <li>The capital city is <b>London</b>.</li>
-        <li>About 57 million people live there.</li>
-        <li>The flag is the <b>St George's Cross</b>: a red cross on white.</li>
+        <li>England's flag is the <b>St George's Cross</b>: a red cross on white.</li>
+        <li>The UK flag is the <b>Union Jack</b>. It mixes the crosses of <b>England</b>, <b>Scotland</b> and <b>Ireland</b>, put on top of each other. It was made in <b>1801</b>.</li>
+        <li>Wales is not on it, because it was already joined to England.</li>
       </ul>
     </div>
     <div class="hint">Scroll down ↓</div>
@@ -153,7 +181,7 @@
   <section id="s2">
     <div class="photo" style="background-image:url(img/2-bigben.jpg)"></div>
     <div class="text">
-      <div class="num">02 / 07</div>
+      <div class="num">02 / 08</div>
       <h2>London &amp; Big Ben</h2>
       <div class="bar"></div>
       <ul>
@@ -169,7 +197,7 @@
   <section id="s3">
     <div class="photo" style="background-image:url(img/3-palace.jpg)"></div>
     <div class="text">
-      <div class="num">03 / 07</div>
+      <div class="num">03 / 08</div>
       <h2>The King's Home</h2>
       <div class="bar"></div>
       <ul>
@@ -185,7 +213,7 @@
   <section id="s4">
     <div class="photo" style="background-image:url(img/4-stonehenge.jpg)"></div>
     <div class="text">
-      <div class="num">04 / 07</div>
+      <div class="num">04 / 08</div>
       <h2>Stonehenge</h2>
       <div class="bar"></div>
       <ul>
@@ -201,7 +229,7 @@
   <section id="s5">
     <div class="photo" style="background-image:url(img/5-fishchips.jpg)"></div>
     <div class="text">
-      <div class="num">05 / 07</div>
+      <div class="num">05 / 08</div>
       <h2>English Food</h2>
       <div class="bar"></div>
       <ul>
@@ -216,7 +244,7 @@
   <section id="s6">
     <div class="photo" style="background-image:url(img/6-wembley.jpg)"></div>
     <div class="text">
-      <div class="num">06 / 07</div>
+      <div class="num">06 / 08</div>
       <h2>Football</h2>
       <div class="bar"></div>
       <ul>
@@ -229,9 +257,25 @@
   </section>
 
   <section id="s7">
-    <div class="photo" style="background-image:url(img/7-lakes.jpg)"></div>
+    <div class="photo" style="background-image:url(img/7-clothing.jpg)"></div>
     <div class="text">
-      <div class="num">07 / 07</div>
+      <div class="num">07 / 08</div>
+      <h2>Clothes in England</h2>
+      <div class="bar"></div>
+      <ul>
+        <li>Most children wear a <b>school uniform</b>: a jumper or blazer, and often a tie.</li>
+        <li><b>Wellington boots</b> ("wellies") keep your feet dry in the rain.</li>
+        <li>Famous old hats: the <b>bowler hat</b> and the <b>flat cap</b>.</li>
+        <li><b>Morris dancers</b> wear colourful clothes with ribbons and little bells.</li>
+      </ul>
+    </div>
+    <div class="credit">Photo: Wikimedia Commons</div>
+  </section>
+
+  <section id="s8">
+    <div class="photo" style="background-image:url(img/8-lakes.jpg)"></div>
+    <div class="text">
+      <div class="num">08 / 08</div>
       <h2>Nature &amp; Weather</h2>
       <div class="bar"></div>
       <ul>
